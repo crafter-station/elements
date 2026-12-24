@@ -3910,6 +3910,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "medium-logo",
+      "type": "registry:ui",
+      "title": "Medium Logo",
+      "description": "Medium logo with theme-aware icon, wordmark, and full logo variants",
+      "registryDependencies": [],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/blocks/logos/medium-logo/components/logos/medium.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Medium logo with 3 variants (icon, wordmark, logo). All variants use currentColor for theme-awareness.",
+      "categories": ["Social", "logo", "brand"],
+      "meta": {
+        "hasVariants": true,
+        "variants": ["icon", "wordmark", "logo"],
+        "variantTypes": {
+          "base": ["icon", "wordmark", "logo"]
+        }
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "meilisearch-logo",
       "type": "registry:ui",
       "title": "Meilisearch Logo",

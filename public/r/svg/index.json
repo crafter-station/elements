@@ -476,6 +476,10 @@
     "file": "luma.svg"
   },
   {
+    "name": "medium",
+    "file": "medium.svg"
+  },
+  {
     "name": "meilisearch",
     "file": "meilisearch.svg"
   },
