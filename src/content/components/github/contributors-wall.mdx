@@ -1,0 +1,58 @@
+---
+title: GitHub Contributors Wall
+description: Display a repository's contributors as a wall of linked avatars
+---
+
+<ComponentPreviewItem
+  componentKey="contributors-wall"
+  installUrl="@elements/contributors-wall"
+  category="Integration"
+  name="GitHub Contributors Wall"
+>
+  <ContributorsWall />
+</ComponentPreviewItem>
+
+## Overview
+
+A server component that fetches a repository's contributors from GitHub and renders their avatars as a wall. Each avatar links to the contributor's profile, and a "View all" link appears when the repository has more contributors than the wall shows.
+
+## Installation
+
+```bash
+bunx shadcn@latest add @elements/contributors-wall
+```
+
+## Usage
+
+```tsx
+import { ContributorsWall } from "@/components/elements/contributors-wall";
+
+export function Contributors() {
+  return <ContributorsWall owner="shadcn-ui" repo="ui" max={24} />;
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `owner` | `string` | - | GitHub repository owner |
+| `repo` | `string` | - | GitHub repository name |
+| `max` | `number` | `24` | Maximum number of avatars to show (up to 100) |
+| `className` | `string` | - | Additional CSS classes |
+
+## Environment Variables
+
+For higher API rate limits:
+
+```bash
+GITHUB_TOKEN=your_github_token
+```
+
+## Features
+
+- Server component, no client JavaScript
+- Response cached for an hour
+- Avatars link to each contributor's profile
+- Configurable maximum with a "View all" link to the full list
+- Falls back to a link to the contributors page when the API is rate limited or unavailable
