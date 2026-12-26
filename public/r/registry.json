@@ -1944,6 +1944,23 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "contributors-wall",
+      "type": "registry:block",
+      "title": "GitHub Contributors Wall",
+      "description": "A wall of linked contributor avatars for a GitHub repository, with a configurable maximum and a view all link.",
+      "registryDependencies": [],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/blocks/github/contributors-wall/components/elements/contributors-wall.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Server component. Fetches contributors from the GitHub API and caches the response for an hour. Set GITHUB_TOKEN for a higher rate limit. Falls back to a link to the contributors page when the API can't be reached.",
+      "categories": ["github"]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "conversation-tree",
       "subcategory": "devtools",
       "type": "registry:ui",

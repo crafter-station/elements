@@ -56,6 +56,7 @@ import ClerkUserButtonDemo from "@/registry/default/examples/clerk-user-button-d
 import ClerkWaitlistDemo from "@/registry/default/examples/clerk-waitlist-demo";
 import CliOutputDemo from "@/registry/default/examples/cli-output-demo";
 import CodeDiffViewerDemo from "@/registry/default/examples/code-diff-viewer-demo";
+import ContributorsWallDemo from "@/registry/default/examples/contributors-wall-demo";
 import EnvEditorDemo from "@/registry/default/examples/env-editor-demo";
 import ErrorBoundaryUiDemo from "@/registry/default/examples/error-boundary-ui-demo";
 import GenerateBadgeDemo from "@/registry/default/examples/generate-badge-demo";
@@ -152,6 +153,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     GitHubStarButton: GitHubStarButtonDemo,
     GitHubProfileCard: GitHubProfileCardDemo,
     GitHubActivityCalendar: GitHubActivityCalendarDemo,
+    ContributorsWall: ContributorsWallDemo,
     // Upstash
     UpstashRatelimit: UpstashRatelimitDemo,
     UpstashCounter: UpstashCounterDemo,

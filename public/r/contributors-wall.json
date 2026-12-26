@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "contributors-wall",
+  "title": "GitHub Contributors Wall",
+  "description": "A wall of linked contributor avatars for a GitHub repository, with a configurable maximum and a view all link.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/blocks/github/contributors-wall/components/elements/contributors-wall.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\n\ninterface Contributor {\n  login: string;\n  avatar_url: string;\n  html_url: string;\n}\n\ninterface ContributorsWallProps extends React.HTMLAttributes<HTMLDivElement> {\n  owner: string;\n  repo: string;\n  max?: number;\n}\n\nasync function fetchContributors(owner: string, repo: string, max: number) {\n  try {\n    const token = process.env.GITHUB_TOKEN;\n    const response = await fetch(\n      `https://api.github.com/repos/${owner}/${repo}/contributors?per_page=${Math.min(max, 100)}`,\n      {\n        headers: {\n          Accept: \"application/vnd.github+json\",\n          ...(token ? { Authorization: `Bearer ${token}` } : {}),\n        },\n        next: { revalidate: 3600 },\n      },\n    );\n\n    if (!response.ok) {\n      return null;\n    }\n\n    const contributors: Contributor[] = await response.json();\n    const hasMore = response.headers.get(\"link\")?.includes('rel=\"next\"');\n\n    return { contributors, hasMore };\n  } catch {\n    return null;\n  }\n}\n\nexport async function ContributorsWall({\n  owner,\n  repo,\n  max = 24,\n  className,\n  ...props\n}: ContributorsWallProps) {\n  const data = await fetchContributors(owner, repo, max);\n\n  return (\n    <div\n      data-slot=\"contributors-wall\"\n      className={cn(\"flex flex-wrap items-center gap-2\", className)}\n      {...props}\n    >\n      {data?.contributors.map((contributor) => (\n        <a\n          key={contributor.login}\n          href={contributor.html_url}\n          target=\"_blank\"\n          rel=\"noopener noreferrer\"\n          title={contributor.login}\n        >\n          <img\n            src={`${contributor.avatar_url}&s=80`}\n            alt={contributor.login}\n            width={40}\n            height={40}\n            loading=\"lazy\"\n            className=\"size-10 rounded-full border border-border transition-transform hover:scale-110\"\n          />\n        </a>\n      ))}\n      {(!data || data.hasMore) && (\n        <a\n          href={`https://github.com/${owner}/${repo}/graphs/contributors`}\n          target=\"_blank\"\n          rel=\"noopener noreferrer\"\n          className=\"inline-flex h-10 items-center rounded-full border border-border px-4 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground\"\n        >\n          {data ? \"View all\" : \"View contributors on GitHub\"}\n        </a>\n      )}\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "docs": "Server component. Fetches contributors from the GitHub API and caches the response for an hour. Set GITHUB_TOKEN for a higher rate limit. Falls back to a link to the contributors page when the API can't be reached.",
+  "categories": ["github"],
+  "type": "registry:block"
+}

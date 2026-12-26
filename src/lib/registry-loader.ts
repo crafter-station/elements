@@ -98,7 +98,11 @@ export function getProviderFromName(name: string): string | null {
   }
 
   // Special case: github components go to "github" provider
-  if (name === "github-stars" || name === "github-contributions") {
+  if (
+    name === "github-stars" ||
+    name === "github-contributions" ||
+    name === "contributors-wall"
+  ) {
     return "github";
   }
 
