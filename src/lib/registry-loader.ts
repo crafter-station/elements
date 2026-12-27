@@ -255,6 +255,13 @@ export function getProviderMetadata(provider: string): {
       category: "USER MGMT",
       brandColor: "#6C47FF",
     },
+    resend: {
+      displayName: "Resend",
+      description:
+        "Waitlist and contact forms with email delivery through Resend",
+      category: "COMMUNICATION",
+      brandColor: "#000000",
+    },
     polar: {
       displayName: "Polar",
       description:

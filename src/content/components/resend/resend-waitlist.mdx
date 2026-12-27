@@ -1,0 +1,39 @@
+---
+title: Resend Waitlist
+description: Receive an email for each waitlist signup with Resend.
+category: Communication
+brandColor: "oklch(0% 0 0)"
+---
+
+<ComponentPreviewItem
+  componentKey="resend-waitlist"
+  installUrl="@elements/resend-waitlist"
+  category="Communication"
+  name="Resend Waitlist"
+>
+  <ResendFormDemo kind="waitlist" />
+</ComponentPreviewItem>
+
+The preview runs locally without sending email.
+
+## Setup
+
+Receive an email for each waitlist signup with Resend. The server action sets the visitor’s address as Reply-To. Add these server-only variables to `.env.local` and restart Next.js:
+
+```dotenv
+RESEND_API_KEY=re_your_api_key
+RESEND_FROM=forms@yourdomain.com
+RESEND_TO=inbox@yourdomain.com
+```
+
+Use a [Resend API key](https://resend.com/api-keys) with sending access and a sender on a [verified domain](https://resend.com/domains).
+
+## Usage
+
+```tsx
+import { ResendWaitlist } from "@/components/elements/resend-waitlist";
+
+export default function Page() {
+  return <ResendWaitlist />;
+}
+```

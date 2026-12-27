@@ -168,11 +168,7 @@ export function getProvidersData(): Provider[] {
     },
     resend: {
       providerLink: "https://resend.com",
-      isEnabled: false,
-      displayName: "Resend",
-      description: "Email API for developers with modern DX",
-      category: "Communication",
-      brandColor: "#000000",
+      isEnabled: true,
     },
     stripe: {
       providerLink: "https://stripe.com",
