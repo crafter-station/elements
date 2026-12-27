@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resend-waitlist",
+  "title": "Resend Waitlist",
+  "description": "Receive an email for each waitlist signup with Resend.",
+  "dependencies": ["zod"],
+  "registryDependencies": ["button", "input"],
+  "files": [
+    {
+      "path": "registry/default/blocks/resend/resend-waitlist/components/elements/resend-waitlist.tsx",
+      "content": "import { ResendForm } from \"@/registry/default/blocks/resend/components/elements/resend-form\";\nimport { sendResendForm } from \"@/registry/default/blocks/resend/lib/resend-form\";\n\nexport function ResendWaitlist() {\n  return (\n    <ResendForm\n      kind=\"waitlist\"\n      sendAction={sendResendForm.bind(null, \"waitlist\")}\n    />\n  );\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "registry/default/blocks/resend/components/elements/resend-form.tsx",
+      "content": "\"use client\";\n\nimport { useId, useState, useTransition } from \"react\";\n\nimport { Button } from \"@/components/ui/button\";\nimport { Input } from \"@/components/ui/input\";\n\nexport interface ResendFormProps {\n  kind: \"contact\" | \"waitlist\";\n  sendAction: (data: FormData) => Promise<string | null>;\n}\n\nexport function ResendForm({ kind, sendAction }: ResendFormProps) {\n  const emailId = useId();\n  const messageId = useId();\n  const contact = kind === \"contact\";\n  const [pending, startTransition] = useTransition();\n  const [status, setStatus] = useState(\"\");\n\n  return (\n    <form\n      className=\"grid w-full max-w-sm gap-4\"\n      onSubmit={(event) => {\n        event.preventDefault();\n        const form = event.currentTarget;\n        const data = new FormData(form);\n        setStatus(\"\");\n        startTransition(async () => {\n          const error = await sendAction(data).catch(\n            () => \"Could not send your submission. Please try again.\",\n          );\n          if (!error) form.reset();\n          setStatus(\n            error ?? (contact ? \"Message sent.\" : \"You’re on the waitlist.\"),\n          );\n        });\n      }}\n    >\n      <label htmlFor={emailId} className=\"grid gap-2 text-sm font-medium\">\n        Email\n        <Input\n          id={emailId}\n          name=\"email\"\n          type=\"email\"\n          autoComplete=\"email\"\n          placeholder=\"you@example.com\"\n          required\n          maxLength={254}\n          disabled={pending}\n        />\n      </label>\n      {contact && (\n        <label htmlFor={messageId} className=\"grid gap-2 text-sm font-medium\">\n          Message\n          <textarea\n            className=\"min-h-20 rounded-md border border-input bg-transparent px-3 py-2 font-normal disabled:opacity-50\"\n            id={messageId}\n            name=\"message\"\n            required\n            maxLength={5000}\n            disabled={pending}\n          />\n        </label>\n      )}\n      <Button type=\"submit\" disabled={pending}>\n        {pending ? \"Sending…\" : contact ? \"Send message\" : \"Join waitlist\"}\n      </Button>\n      <output className=\"text-sm empty:sr-only\">{status}</output>\n    </form>\n  );\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "registry/default/blocks/resend/lib/resend-form.ts",
+      "content": "\"use server\";\n\nimport { z } from \"zod\";\n\nexport async function sendResendForm(\n  kind: \"waitlist\" | \"contact\",\n  data: FormData,\n) {\n  const email = z.string().trim().max(254).email().safeParse(data.get(\"email\"));\n  if (!email.success) return \"Enter a valid email address.\";\n\n  const message = kind === \"contact\" ? data.get(\"message\") : email.data;\n  if (typeof message !== \"string\" || !message.trim() || message.length > 5000) {\n    return \"Enter a message of up to 5,000 characters.\";\n  }\n\n  const { RESEND_API_KEY, RESEND_FROM, RESEND_TO } = process.env;\n  if (!RESEND_API_KEY || !RESEND_FROM || !RESEND_TO) {\n    return \"Email delivery is not configured.\";\n  }\n\n  try {\n    const response = await fetch(\"https://api.resend.com/emails\", {\n      method: \"POST\",\n      headers: {\n        Authorization: `Bearer ${RESEND_API_KEY}`,\n        \"Content-Type\": \"application/json\",\n      },\n      body: JSON.stringify({\n        from: RESEND_FROM,\n        to: [RESEND_TO],\n        reply_to: email.data,\n        subject:\n          kind === \"contact\" ? \"New contact message\" : \"New waitlist signup\",\n        text: message.trim(),\n      }),\n    });\n    if (response.ok) return null;\n  } catch {\n    // Use the same feedback for network and delivery errors.\n  }\n  return \"Could not send your submission. Please try again.\";\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "categories": ["resend"],
+  "type": "registry:block"
+}

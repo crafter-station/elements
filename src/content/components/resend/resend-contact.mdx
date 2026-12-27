@@ -1,0 +1,39 @@
+---
+title: Resend Contact Form
+description: Send contact messages to your inbox with Resend.
+category: Communication
+brandColor: "oklch(0% 0 0)"
+---
+
+<ComponentPreviewItem
+  componentKey="resend-contact"
+  installUrl="@elements/resend-contact"
+  category="Communication"
+  name="Resend Contact Form"
+>
+  <ResendFormDemo kind="contact" />
+</ComponentPreviewItem>
+
+The preview runs locally without sending email.
+
+## Setup
+
+Send contact messages to your inbox with Resend. The server action sets the visitor’s address as Reply-To. Add these server-only variables to `.env.local` and restart Next.js:
+
+```dotenv
+RESEND_API_KEY=re_your_api_key
+RESEND_FROM=forms@yourdomain.com
+RESEND_TO=inbox@yourdomain.com
+```
+
+Use a [Resend API key](https://resend.com/api-keys) with sending access and a sender on a [verified domain](https://resend.com/domains).
+
+## Usage
+
+```tsx
+import { ResendContactForm } from "@/components/elements/resend-contact";
+
+export default function Page() {
+  return <ResendContactForm />;
+}
+```

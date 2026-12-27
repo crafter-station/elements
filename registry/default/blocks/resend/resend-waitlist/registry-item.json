@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resend-waitlist",
+  "type": "registry:block",
+  "title": "Resend Waitlist",
+  "description": "Receive an email for each waitlist signup with Resend.",
+  "registryDependencies": ["button", "input"],
+  "dependencies": ["zod"],
+  "files": [
+    {
+      "path": "registry/default/blocks/resend/resend-waitlist/components/elements/resend-waitlist.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "registry/default/blocks/resend/components/elements/resend-form.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "registry/default/blocks/resend/lib/resend-form.ts",
+      "type": "registry:lib"
+    }
+  ],
+  "categories": ["resend"]
+}

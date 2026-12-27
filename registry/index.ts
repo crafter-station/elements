@@ -5323,6 +5323,30 @@ export const registry = {
     },
     {
       $schema: "https://ui.shadcn.com/schema/registry-item.json",
+      name: "resend-contact",
+      type: "registry:block",
+      title: "Resend Contact Form",
+      description: "Send contact messages to your inbox with Resend.",
+      registryDependencies: ["button", "input"],
+      dependencies: ["zod"],
+      files: [
+        {
+          path: "registry/default/blocks/resend/resend-contact/components/elements/resend-contact.tsx",
+          type: "registry:component",
+        },
+        {
+          path: "registry/default/blocks/resend/components/elements/resend-form.tsx",
+          type: "registry:component",
+        },
+        {
+          path: "registry/default/blocks/resend/lib/resend-form.ts",
+          type: "registry:lib",
+        },
+      ],
+      categories: ["resend"],
+    },
+    {
+      $schema: "https://ui.shadcn.com/schema/registry-item.json",
       name: "resend-logo",
       type: "registry:block",
       title: "Resend Logo",
@@ -5350,6 +5374,30 @@ export const registry = {
         },
       ],
       docs: "Resend logo with 2 base variants (icon, wordmark) and 2 modes (dark, light) = 4 total combinations. Theme-aware: automatically adapts colors when you switch themes.",
+    },
+    {
+      $schema: "https://ui.shadcn.com/schema/registry-item.json",
+      name: "resend-waitlist",
+      type: "registry:block",
+      title: "Resend Waitlist",
+      description: "Receive an email for each waitlist signup with Resend.",
+      registryDependencies: ["button", "input"],
+      dependencies: ["zod"],
+      files: [
+        {
+          path: "registry/default/blocks/resend/resend-waitlist/components/elements/resend-waitlist.tsx",
+          type: "registry:component",
+        },
+        {
+          path: "registry/default/blocks/resend/components/elements/resend-form.tsx",
+          type: "registry:component",
+        },
+        {
+          path: "registry/default/blocks/resend/lib/resend-form.ts",
+          type: "registry:lib",
+        },
+      ],
+      categories: ["resend"],
     },
     {
       $schema: "https://ui.shadcn.com/schema/registry-item.json",

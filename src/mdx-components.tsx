@@ -81,6 +81,7 @@ import PolarPricingCardDemo from "@/registry/default/examples/polar-pricing-card
 import PolarRevenueCardDemo from "@/registry/default/examples/polar-revenue-card-demo";
 import PolarSponsorGridDemo from "@/registry/default/examples/polar-sponsor-grid-demo";
 import PolarSubscriptionBadgeDemo from "@/registry/default/examples/polar-subscription-badge-demo";
+import ResendFormDemo from "@/registry/default/examples/resend-form-demo";
 import SchemaViewerDemo from "@/registry/default/examples/schema-viewer-demo";
 import TextShimmerDemo from "@/registry/default/examples/text-shimmer-demo";
 import ThemeSwitcherButtonDemo from "@/registry/default/examples/theme-switcher-button-demo";
@@ -134,6 +135,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     PolarSubscriptionBadgeDemo: PolarSubscriptionBadgeDemo,
     PolarRevenueCardDemo: PolarRevenueCardDemo,
     PolarLicenseKeyDemo: PolarLicenseKeyDemo,
+    ResendFormDemo,
     // UploadThing
     UploadThingButton: UploadthingButtonDemo,
     UploadThingDropzone: UploadthingDropzoneDemo,

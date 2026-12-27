@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resend-contact",
+  "type": "registry:block",
+  "title": "Resend Contact Form",
+  "description": "Send contact messages to your inbox with Resend.",
+  "registryDependencies": ["button", "input"],
+  "dependencies": ["zod"],
+  "files": [
+    {
+      "path": "registry/default/blocks/resend/resend-contact/components/elements/resend-contact.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "registry/default/blocks/resend/components/elements/resend-form.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "registry/default/blocks/resend/lib/resend-form.ts",
+      "type": "registry:lib"
+    }
+  ],
+  "categories": ["resend"]
+}
