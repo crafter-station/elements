@@ -107,6 +107,7 @@ import logos_v0_logo from './default/blocks/logos/v0-logo/registry-item.json' wi
 import logos_vercel_logo from './default/blocks/logos/vercel-logo/registry-item.json' with { type: 'json' }
 import logos_xai_logo from './default/blocks/logos/xai-logo/registry-item.json' with { type: 'json' }
 import logos_yarn_logo from './default/blocks/logos/yarn-logo/registry-item.json' with { type: 'json' }
+import logos_youtube_logo from './default/blocks/logos/youtube-logo/registry-item.json' with { type: 'json' }
 import media_og_image_explorer from './default/blocks/media/og-image-explorer/registry-item.json' with { type: 'json' }
 import polar_polar_license_key from './default/blocks/polar/polar-license-key/registry-item.json' with { type: 'json' }
 import polar_polar_pricing_card from './default/blocks/polar/polar-pricing-card/registry-item.json' with { type: 'json' }
@@ -240,6 +241,7 @@ export const blocks = [
   logos_vercel_logo as RegistryItem,
   logos_xai_logo as RegistryItem,
   logos_yarn_logo as RegistryItem,
+  logos_youtube_logo as RegistryItem,
   media_og_image_explorer as RegistryItem,
   polar_polar_license_key as RegistryItem,
   polar_polar_pricing_card as RegistryItem,
