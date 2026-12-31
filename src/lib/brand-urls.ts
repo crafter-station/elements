@@ -10,6 +10,7 @@ export const brandUrls: Record<string, string> = {
   "spotify-logo": "https://www.spotify.com",
   "slack-logo": "https://slack.com",
   "twitch-logo": "https://www.twitch.tv",
+  "youtube-logo": "https://www.youtube.com",
   "twitter-logo": "https://twitter.com",
   "x-logo": "https://x.com",
   "discord-logo": "https://discord.com",

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "youtube-logo",
+  "title": "YouTube Logo",
+  "description": "YouTube's red play button with a white triangle",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/blocks/logos/youtube-logo/components/logos/youtube.tsx",
+      "content": "// Full-color digital icon from https://brand.youtube/youtube-icon/\nexport function YoutubeLogo({ className }: { className?: string }) {\n  return (\n    <svg\n      xmlns=\"http://www.w3.org/2000/svg\"\n      role=\"img\"\n      viewBox=\"0 0 396.532 277.776\"\n      width=\"142.75\"\n      height=\"100\"\n      className={className}\n    >\n      <title>YouTube Logo</title>\n      <path\n        fill=\"var(--youtube-red, oklch(63.06695% 0.254872 23.6145))\"\n        d=\"M43.448 269.376C26.358 264.741 13.034 251.128 8.11 234.328C0 203.335 0 138.743 0 138.743C0 138.743 0 74.151 8.11 43.448C13.034 26.359 26.358 13.034 43.448 8.4C74.151 0 198.121 0 198.121 0C198.121 0 322.381 0 353.085 8.4C370.464 13.034 383.498 26.359 388.133 43.448C396.532 74.151 396.532 138.743 396.532 138.743C396.532 138.743 396.532 203.335 388.133 234.328C383.498 251.128 370.464 264.741 353.085 269.376C322.381 277.776 198.121 277.776 198.121 277.776C198.121 277.776 74.151 277.776 43.448 269.376Z\"\n      />\n      <path\n        fill=\"var(--youtube-white, oklch(100% 0 0))\"\n        d=\"M158.728 198.411L261.555 138.743L158.728 79.365Z\"\n      />\n    </svg>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "docs": "Use the full-color YouTube icon with its original proportions and a white play triangle. Follow the clear space and sizing guidelines at https://brand.youtube/youtube-icon/.",
+  "categories": [
+    "Social",
+    "logo",
+    "brand"
+  ],
+  "type": "registry:ui"
+}

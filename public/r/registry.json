@@ -7474,6 +7474,27 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "youtube-logo",
+      "type": "registry:ui",
+      "title": "YouTube Logo",
+      "description": "YouTube's red play button with a white triangle",
+      "registryDependencies": [],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/blocks/logos/youtube-logo/components/logos/youtube.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Use the full-color YouTube icon with its original proportions and a white play triangle. Follow the clear space and sizing guidelines at https://brand.youtube/youtube-icon/.",
+      "categories": [
+        "Social",
+        "logo",
+        "brand"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "zed-logo",
       "type": "registry:ui",
       "title": "Zed Logo",
